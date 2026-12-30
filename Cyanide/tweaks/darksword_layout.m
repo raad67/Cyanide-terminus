@@ -279,7 +279,7 @@ static RC_SBIconImageInfo rc_scaled_icon_info(uint64_t cfg, double scale, NSStri
         .width        = native.width * scale,
         .height       = native.height * scale,
         .scale        = native.scale,
-        .cornerRadius = native.cornerRadius * scale,
+        .cornerRadius = (native.width * scale) * 0.5, // Circle App Icons
     };
     if (haveApplied && !rc_info_equal(&applied, &info)) rc_info_to_defaults(prevKey, &applied);
     rc_info_to_defaults(appliedKey, &info);
